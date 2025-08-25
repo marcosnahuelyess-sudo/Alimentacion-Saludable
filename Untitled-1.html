@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alimentación Saludable</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4fff6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #4caf50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #81c784;
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      padding: 15px 20px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    nav button:hover {
+      background: #66bb6a;
+    }
+    .tab {
+      display: none;
+      padding: 20px;
+    }
+    .active {
+      display: block;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      max-width: 450px;
+      margin: 20px auto;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button.calc {
+      width: 100%;
+      padding: 10px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button.calc:hover {
+      background: #388e3c;
+    }
+    .resultado {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      display: none;
+    }
+    .meal-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .meal-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .meal-card img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .recomendaciones {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f5e9;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍎 Alimentación Saludable</h1>
+  </header>
+
+  <nav>
+    <button onclick="mostrarTab('calc')">Calculadora IMC</button>
+    <button onclick="mostrarTab('planes')">Planes con Imágenes</button>
+  </nav>
+
+  <!-- TAB 1: CALCULADORA -->
+  <div class="tab active" id="calc">
+    <div class="card">
+      <label>Edad:</label>
+      <input type="number" id="edad" placeholder="Ingresa tu edad">
+
+      <label>Altura (cm):</label>
+      <input type="number" id="altura" placeholder="Ej: 170">
+
+      <label>Peso (kg):</label>
+      <input type="number" id="peso" placeholder="Ej: 65">
+
+      <button class="calc" onclick="calcularIMC()">Calcular</button>
+
+      <div class="resultado" id="resultado"></div>
+
+      <div class="recomendaciones">
+        <h3>📌 Recomendaciones generales diarias:</h3>
+        <ul>
+          <li>🍽️ Calorías: 1800–2500 según edad y actividad</li>
+          <li>🥩 Proteínas: 50–70 g</li>
+          <li>🥦 Verduras: 3–5 porciones</li>
+          <li>🍎 Frutas: 2–4 porciones</li>
+          <li>💧 Agua: 1.5–2 litros</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PLANES CON IMÁGENES -->
+  <div class="tab" id="planes">
+    <h2 style="text-align:center; color:#2e7d32;">Ejemplos de planes según tu peso</h2>
+
+    <h3>🥗 Bajo peso (5 opciones)</h3>
+    <div class="meal-options">
+      <div class="meal-card"><img src="WhatsApp Image 2025-08-25 at 15.57.38.jpeg"><p>Desayuno: Batido de avena y plátano</p></div>
+      <div class="meal-card"><img src="WhatsApp Image 2025-08-25 at 15.45.45 (1).jpeg"><p>Almuerzo: Pollo con arroz integral</p></div>
+      <div class="meal-card"><img src="WhatsApp Image 2025-08-25 at 15.57.42.jpeg"><p>Cena: Pescado al horno con papas</p></div>
+      <div class="meal-card"><img src="WhatsApp Image 2025-08-25 at 15.57.43.jpeg"><p>Merienda: Yogur con frutos secos</p></div>
+      <div class="meal-card"><img src="WhatsApp Image 2025-08-25 at 15.57.44.jpeg"><p>Extra: Tostadas con aguacate</p></div>
+    </div>
+
+    <h3>✅ Peso normal (5 opciones)</h3>
+    <div class="meal-options">
+      <div class="meal-card"><img src="enzalada de huevo.jpeg"><p>Ensalada completa con huevo</p></div>
+      <div class="meal-card"><img src="sanwichdepollo.jpeg"><p>Sandwich integral con pollo</p></div>
+      <div class="meal-card"><img src="pescado.jpeg"><p>Salmón con verduras al vapor</p></div>
+      <div class="meal-card"><img src="arrozylenteja.jpeg"><p>Arroz con lentejas y ensalada</p></div>
+      <div class="meal-card"><img src="frutas.jpeg"><p>Tazón de frutas frescas</p></div>
+    </div>
+
+    <h3>⚠️ Sobrepeso (5 opciones)</h3>
+    <div class="meal-options">
+      <div class="meal-card"><img src="atunygarbanzos.jpeg "><p>Ensalada de atún y garbanzos</p></div>
+      <div class="meal-card"><img src="pechugadepolloyquinoa.jpeg "><p>Pechuga de pollo con quinoa</p></div>
+      <div class="meal-card"><img src="sopa.jpeg "><p>Sopa de verduras casera</p></div>
+      <div class="meal-card"><img src="huevosyespinaca.jpeg "><p>Huevos con espinaca </p></div>
+      <div class="meal-card"><img src="zanahoriayhummus.jpeg "><p>Snack: zanahorias y hummus</p></div>
+    </div>
+
+    <h3>🚨 Obesidad (5 opciones)</h3>
+    <div class="meal-options">
+      <div class="meal-card"><img src="pladodeverdutas.jpeg"><p>Plato de verduras variadas</p></div>
+      <div class="meal-card"><img src="polloalaplancha.jpeg"><p>Pechuga de pollo a la plancha</p></div>
+      <div class="meal-card"><img src="sopadecalabza.jpeg"><p>Sopa de calabaza ligera</p></div>
+      <div class="meal-card"><img src="enzaladadegarbanzos.jpeg "><p>Ensalada de garbanzos</p></div>
+      <div class="meal-card"><img src="frutasvarias.jpeg"><p>Fruta fresca variada</p></div>
+    </div>
+  </div>
+
+  <script>
+    function mostrarTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+    }
+
+    function calcularIMC() {
+      let edad = document.getElementById("edad").value;
+      let altura = document.getElementById("altura").value / 100;
+      let peso = document.getElementById("peso").value;
+      let resultadoDiv = document.getElementById("resultado");
+
+      if (edad === "" || altura <= 0 || peso <= 0) {
+        resultadoDiv.style.display = "block";
+        resultadoDiv.innerHTML = "⚠️ Ingresa todos los datos correctamente.";
+        return;
+      }
+
+      let imc = (peso / (altura * altura)).toFixed(1);
+      let mensaje = `<h3>Tu IMC es: ${imc}</h3>`;
+
+      if (imc < 18.5) {
+        mensaje += "<p>➡️ Estás en <b>BAJO PESO</b>. Revisa los planes de la pestaña 'Planes con Imágenes'.</p>";
+      } else if (imc >= 18.5 && imc < 25) {
+        mensaje += "<p>✅ Estás en <b>PESO NORMAL</b>. Revisa los planes de la pestaña 'Planes con Imágenes'.</p>";
+      } else if (imc >= 25 && imc < 30) {
+        mensaje += "<p>⚠️ Estás en <b>SOBREPESO</b>. Revisa los planes de la pestaña 'Planes con Imágenes'.</p>";
+      } else {
+        mensaje += "<p>🚨 Estás en <b>OBESIDAD</b>. Revisa los planes de la pestaña 'Planes con Imágenes'.</p>";
+      }
+
+      resultadoDiv.style.display = "block";
+      resultadoDiv.innerHTML = mensaje;
+    }
+  </script>
+
+</body>
+</html>
